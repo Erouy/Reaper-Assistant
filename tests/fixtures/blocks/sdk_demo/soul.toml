@@ -1,0 +1,58 @@
+spec = "0"
+
+[block]
+name        = "sdk_demo"
+version     = "0.0.1"
+description = "A test block written with the Python SDK (tests/test_sdk.py)."
+
+[run]
+command = ["{python}", "main.py"]
+
+[permissions]
+filesystem = ["data"]
+
+[[actions]]
+name        = "add"
+description = "Add two whole numbers."
+params      = { a = "int", b = "int?" }
+returns     = "int"
+
+[[actions]]
+name        = "today"
+description = "A fixed date, to check datetime handling."
+returns     = "object"
+
+[[actions]]
+name        = "boom"
+description = "Raise an unexpected exception."
+
+[[actions]]
+name        = "find"
+description = "Always fails with ActionError."
+params      = { id = "string" }
+returns     = "object"
+
+[[actions]]
+name        = "chatty"
+description = "print() something, which must not reach stdout."
+returns     = "string"
+
+[[actions]]
+name        = "ping"
+description = "Emit a ping event."
+params      = { n = "int" }
+returns     = "string"
+
+[[actions]]
+name        = "unserializable"
+description = "Return something that isn't JSON."
+
+[[actions]]
+name        = "where"
+description = "Return the data folder."
+returns     = "string"
+
+[[events]]
+name        = "ping"
+description = "Emitted by ping, and once at start-up."
+payload     = { n = "int" }
