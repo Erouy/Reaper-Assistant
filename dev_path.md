@@ -62,10 +62,10 @@ The order matters. **Phases 1–3 contain no AI.** They build the system that th
 
 ### Phase 0: Foundations · [milestone](https://github.com/Erouy/Reaper-Assistant/milestone/1)
 - [x] #2 Set up the Python project skeleton · S
-- [ ] #3 GitHub Actions CI (Windows + Linux) · S
+- [X] #3 GitHub Actions CI (Windows + Linux) · S
 - [x] #1 Choose a license · S
-- [ ] #5 Finalize theme names · S
-- [ ] #4 CONTRIBUTING.md + templates · S
+- [X] #5 Finalize theme names · S
+- [X] #4 CONTRIBUTING.md + templates · S
 
 ### Phase 1: Core & First Soul Blocks · [milestone](https://github.com/Erouy/Reaper-Assistant/milestone/2)
 Single features that work on their own inside Reaper. No linking yet.
