@@ -33,6 +33,6 @@ Either party can end this agreement at any time by telling the other. When it en
 
 ---
 
-**Owner:** ______________________ Date: __________
+**Owner:** Michael Andrew Ramsay III Date: 11/7/2026
 
-**Tester:** ______________________ Date: __________
+**Tester:** Michael Andrew Ramsay III Date: 11/7/2026
