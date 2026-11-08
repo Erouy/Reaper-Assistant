@@ -54,3 +54,15 @@ jobs:
 
       - name: CLI smoke test
         run: uv run reaper --version
+
+      # The Phase 1 exit demo, as a user would run it (#15).
+      - name: Phase 1 demo
+        shell: bash
+        env:
+          REAPER_HOME: ${{ runner.temp }}/reaper-home
+          REAPER_BLOCK_PATH: ${{ github.workspace }}/blocks
+        run: |
+          uv run reaper list
+          uv run reaper call clock now
+          uv run reaper call calendar add_event title="Exam 3" start=2026-11-09T10:00
+          uv run reaper call calendar list_events start=2026-11-09T00:00 end=2026-11-10T00:00
