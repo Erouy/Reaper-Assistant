@@ -1,6 +1,6 @@
 # Glossary
 
-Reaper's vocabulary. Names marked *(working name)* are not final yet, see issue #5.
+Reaper's vocabulary. Names marked *(working name)* are not final yet. Core names were finalized in #5 (D14, D15).
 
 | Term | Meaning |
 |---|---|
@@ -13,7 +13,8 @@ Reaper's vocabulary. Names marked *(working name)* are not final yet, see issue 
 | **Action** | Something a block can do when asked: `calendar.add_event`. Request → response. |
 | **Event** | Something a block announces on its own: `clock.minute`, `calendar.event_added`. |
 | **Harvest** | Installing a Soul Block, for example `reaper harvest https://github.com/friend/clock`. Later this also includes the AI generating an adapter for it. |
-| **Release** | Uninstalling a Soul Block. *(working name)* |
+| **Release** | Uninstalling a Soul Block: `reaper release <block>`. The opposite of Harvest. Alias: `uninstall`. |
+| **Wake / Rest** | Starting and stopping the background daemon that runs Tethers: `reaper wake`, `reaper rest`. While it runs, Reaper is *awake*. Aliases: `start`, `stop`. |
 | **The Crypt** | The folder where harvested blocks live: `~/.reaper/crypt/`. |
 | **Tether** | A link between blocks: *when* something happens in one (an event or a schedule), *do* something with others. A small Python file. Example: "on `clock.minute`, check `calendar` for events in 10 min, then `notify.send`." |
 | **The Shroud** | The whole web of Soul Blocks and the Tethers between them. `reaper shroud` draws it. |
@@ -28,3 +29,16 @@ You asked for themed names for the "threads between features" idea:
 - **Pact** / **the Covenant**. Pacts are agreements you approve, which matches the human-review step. More dramatic, less obviously "a link."
 - **Binding** / **the Veil**. Neutral and clear, with less character.
 - **Rite** / **the Ritual**. A tether as a ritual you perform. Fun, but a little vague.
+
+## CLI verbs
+
+Themed names are the official ones, shown in `--help` and the docs. Plain aliases also work but stay hidden from help, so people who guess the usual word aren't stuck (D15).
+
+| Command | Does | Hidden alias |
+|---|---|---|
+| `reaper harvest <url>` | Install a Soul Block | `install` |
+| `reaper release <block>` | Uninstall a Soul Block | `uninstall` |
+| `reaper wake` | Start the background daemon | `start` |
+| `reaper rest` | Stop the background daemon | `stop` |
+| `reaper tether ...` | Create or manage a Tether | |
+| `reaper shroud` | Show the web of blocks and tethers | |

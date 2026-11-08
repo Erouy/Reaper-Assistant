@@ -45,3 +45,6 @@ Code that other people write stays theirs under their own license, even when it 
 
 **D14: "Tether" and "the Shroud" are final names** · 2026-11-07 · Accepted (#5)
 Links between Soul Blocks are Tethers, and the whole web is the Shroud. CLI verbs (uninstall, daemon start/stop) are still open in #5.
+
+**D15: CLI verbs are `release`, `wake` and `rest`, with hidden plain aliases** · 2026-11-08 · Accepted (#5)
+`reaper release <block>` uninstalls (the opposite of `harvest`). `reaper wake` and `reaper rest` start and stop the background daemon (#28), and "Reaper is awake" reads naturally in `reaper status`. Considered banish and exorcise (too harsh or long to type), rise/slumber and summon/dismiss (less obvious; "summon" could sound like calling a block), and plain words (lose the theme). Plain aliases (`install`, `uninstall`, `start`, `stop`) also work but are hidden from `--help`, so the docs stay themed while new users and testers can still guess a command.
