@@ -36,6 +36,7 @@ Since Claude writes most of the code and you review it:
 1. Pick an issue. For a 5–10 h week, that's about one **L**, two or three **M**, or a handful of **S**.
 2. Tell Claude: *"Work on issue #N."* Claude creates a branch (`issue-N-short-name`), does the work, and opens a PR that says `Closes #N`.
 3. **You review the PR.** Read the diff, run `uv run pytest`, and try the feature. If you don't understand a piece, ask. Your job is to understand the system, not to type it.
+   - **Hand tests:** every PR with tests has a **Hand tests** section. Each automated test has a matching command you run yourself, with the expected output and exit code. Run each one and check that you get what it says. A green `pytest` alone isn't enough.
 4. Merge it, then tick the box below.
 
 Size labels: **S** ≤ 2 h · **M** 2–5 h · **L** 5–10 h (may get split into smaller issues).
