@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "e53617c5",
+      "title": "late",
+      "start": "2026-11-09T18:00:00-08:00",
+      "end": null
+    },
+    {
+      "id": "9a9af28e",
+      "title": "early",
+      "start": "2026-11-09T08:00:00-08:00",
+      "end": null
+    },
+    {
+      "id": "a18266c9",
+      "title": "next day",
+      "start": "2026-11-10T08:00:00-08:00",
+      "end": null
+    }
+  ]
+}
