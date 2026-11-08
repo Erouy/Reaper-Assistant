@@ -19,6 +19,9 @@ htmlcov/
 # Local Reaper home used during development
 .reaper/
 
+# Data a block writes when run by hand from its own folder (no REAPER_DATA_DIR)
+blocks/*/data/
+
 # Editors / OS
 .vscode/
 .idea/
