@@ -112,6 +112,19 @@ For a wrapped block, the adapter is the only Reaper-specific code. Phase 2 (#23)
 
 Known v0 limit: killing a block kills only its own process. If a wrapped block starts another program and then crashes, that program can keep running. Windows Job Objects (or process groups on Linux) fix this, and belong with sandboxing (#21).
 
+## CLI v0 (#11)
+
+```
+reaper list                                  blocks Reaper can see, and whether they're usable
+reaper info <block | folder>                 actions, events, permissions, from the manifest
+reaper call <block> <action> key=value ...   start the block, run one action, print JSON, stop it
+```
+
+- **Finding blocks** (`reaper.registry`): the Crypt first, then the folders in `REAPER_BLOCK_PATH` (D25). A broken manifest is listed as `broken`, not hidden, and `reaper info <folder>` shows every problem.
+- **`call` params** are `key=value`. Values are converted using the manifest's types (`seconds=2` becomes a number, `tags='["a"]'` a list), then checked against the manifest before the block starts.
+- **Exit codes:** `0` success, `1` the block or action failed, `2` bad usage (unknown block or action, bad params).
+- Each `call` starts the block and stops it again. With the daemon (#28), calls will go to blocks that are already running.
+
 ## Tethers (finalized in #26)
 
 A tether is a small Python file:

@@ -39,6 +39,21 @@ Until there's a real installer (#45), testers and developers both set up like th
    reaper --version
    ```
 
+4. Point Reaper at the sample Soul Blocks and try them (until `reaper harvest` exists, #17):
+   ```
+   # PowerShell, from inside the repo
+   $env:REAPER_BLOCK_PATH = "$PWD\blocks"
+   # bash, from inside the repo
+   export REAPER_BLOCK_PATH="$PWD/blocks"
+
+   reaper list
+   reaper info calendar
+   reaper call clock now
+   reaper call calendar add_event title="Exam 3" start=2026-11-09T10:00
+   reaper call calendar list_events start=2026-11-09T00:00 end=2026-11-10T00:00
+   ```
+   The calendar block needs [Node.js](https://nodejs.org) 18 or newer. To make the setting permanent on Windows, run `setx REAPER_BLOCK_PATH "$PWD\blocks"` from inside the repo in PowerShell, then open a new terminal.
+
 `--editable` means `reaper` always runs the code you have checked out, so switching branches or pulling changes takes effect immediately with no reinstall. (Adding a new dependency or command needs `uv tool install --editable . --reinstall`.) To remove it: `uv tool uninstall reaper`.
 
 ## Development
