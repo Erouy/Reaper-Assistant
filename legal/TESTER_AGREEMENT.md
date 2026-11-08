@@ -2,7 +2,7 @@
 
 > **Template.** Fill in the blanks, have the tester sign, and keep a copy (a signed PDF or an email reply saying "I agree" is fine). Not legal advice. Have a lawyer review before any commercial use.
 
-This agreement is between **<YOUR LEGAL NAME>** ("Owner") and **______________________** ("Tester"), effective **____/____/______**.
+This agreement is between **Michael Andrew Ramsay III** ("Owner") and **______________________** ("Tester"), effective **____/____/______**.
 
 ## 1. What you may do
 The Owner gives the Tester a personal, free, non-transferable, revocable permission to:
@@ -35,4 +35,4 @@ Either party can end this agreement at any time by telling the other. When it en
 
 **Owner:** Michael Andrew Ramsay III Date: 11/7/2026
 
-**Tester:** Michael Andrew Ramsay III Date: 11/7/2026
+**Tester:** ______________________ Date: ______________________
