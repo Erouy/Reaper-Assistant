@@ -2,7 +2,7 @@
 
 > **Template.** Every person who contributes code, docs, or other material **to the Reaper Assistant repository** must sign this **before** their first pull request is merged. Without it, they own the copyright to their contribution, even though it sits inside your project. Not legal advice. Have a lawyer review before any commercial use.
 
-This agreement is between **<YOUR LEGAL NAME>** ("Owner") and **______________________** ("Contributor"), effective **____/____/______**.
+This agreement is between **Michael Andrew Ramsay III** ("Owner") and **______________________** ("Contributor"), effective **____/____/______**.
 
 ## 1. What this covers
 "Contribution" means any code, documentation, design, or other material the Contributor submits to the Reaper Assistant repository (for example through a pull request, patch, or file sent to the Owner) for inclusion in Reaper Assistant.
@@ -29,4 +29,4 @@ The Owner may, but doesn't have to, credit the Contributor (for example in relea
 
 **Owner:** Michael Andrew Ramsay III Date: 11/7/2026
 
-**Contributor:** Michael Andrew Ramsay III Date: 11/7/2026 GitHub username: Erouy
+**Contributor:** ______________________ Date: _________ GitHub username: ____
