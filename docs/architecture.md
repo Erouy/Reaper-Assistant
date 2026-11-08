@@ -144,15 +144,28 @@ reaper harvest <url>
 
 ## Home folder
 
+Created on the first run of any `reaper` command (#16).
+
 ```
 ~/.reaper/            (override with REAPER_HOME)
-  config.toml
+  config.toml         settings; created with every line commented out
   crypt/<block>/      harvested blocks (code only, treated as read-only)
-  data/<block>/       each block's own data (REAPER_DATA_DIR)
-  tethers/*.py
-  approvals.toml      permission decisions + provenance
-  logs/
+  data/<block>/       each block's own data (REAPER_DATA_DIR, D18)
+  logs/reaper.log     rotating log: 1 MB, 3 old files kept
+  tethers/*.py        (Phase 3)
+  approvals.toml      permission decisions + provenance (Phase 2, #19)
 ```
+
+**Config is layered:** built-in defaults, then an org layer (future, #62), then the user's `config.toml`. Later layers win, one setting at a time. Unknown settings are errors with a "did you mean" hint, like the manifest (D19). v0 settings:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `log.level` | `"INFO"` | How much goes into `logs/reaper.log` |
+| `calls.timeout` | `30` | Seconds to wait for a block to answer, unless its manifest sets `timeout` |
+
+**Logs:** everything goes to `logs/reaper.log`. The terminal shows only warnings and errors, unless you pass `--verbose` (`-v`), which shows everything, and also writes DEBUG to the file. Each block's stderr is logged as `reaper.block.<name>`, at the level its line starts with (`INFO`, `WARNING`, ...), see the protocol spec.
+
+Known v0 limit: two Reaper processes writing one log at once (later: the daemon plus a CLI command) can make rotation fail on Windows, which can't rename an open file. Revisit with the daemon (#28).
 
 ## Security model (expanded in #20)
 
