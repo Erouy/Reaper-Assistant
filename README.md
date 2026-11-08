@@ -19,3 +19,6 @@ Reaper will run a local LLM that is intelligent enough to bridge features, run t
 - [docs/architecture.md](docs/architecture.md) - how it fits together
 - [docs/decisions.md](docs/decisions.md) - why things are the way they are
 - [docs/hardware.md](docs/hardware.md) - local LLM and hardware notes
+
+## License
+Proprietary, all rights reserved. See [LICENSE](LICENSE). Soul Blocks written by others remain their authors' property under their own licenses. Testers and contributors: see [legal/](legal/).

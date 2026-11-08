@@ -36,3 +36,12 @@ The dev machine is Windows 10, and early testers (friends) are likely on Windows
 
 **D11: v1 Soul Blocks are CLI programs and scripts** · 2026-11-07 · Accepted
 These are the most feasible to harvest automatically. GUI apps with no API are deferred (#51).
+
+**D12: Reaper is proprietary, all rights reserved** · 2026-11-07 · Accepted (#1)
+Considered Apache-2.0 (lets anyone copy and sell the code, which is the opposite of the goal) and BSL 1.1 (source-available, but each version automatically becomes open source after its change date). The goal is that the code belongs to the Owner and is used only with written permission, so the license is proprietary. Testers sign `legal/TESTER_AGREEMENT.md`. Anyone whose code is merged signs `legal/CONTRIBUTOR_AGREEMENT.md` first, so ownership of the repo's code stays with the Owner. Revisit before public launch (BSL for the core is still an option then).
+
+**D13: Third-party Soul Blocks are never restricted** · 2026-11-07 · Accepted (#1)
+Code that other people write stays theirs under their own license, even when it is harvested into or tethered inside the Shroud. Anyone may implement the protocol and manifest format without permission. The Soul Block SDK stays proprietary, but anyone with access may use it, and redistribute it unmodified, only as part of a Soul Block (LICENSE section 4). Files Reaper generates for a user (adapters, tethers) belong to that user. Before a public launch, consider a permissive license (e.g. Apache-2.0) for the SDK and specs so the block ecosystem can grow.
+
+**D14: "Tether" and "the Shroud" are final names** · 2026-11-07 · Accepted (#5)
+Links between Soul Blocks are Tethers, and the whole web is the Shroud. CLI verbs (uninstall, daemon start/stop) are still open in #5.

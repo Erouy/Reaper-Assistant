@@ -1,0 +1,66 @@
+Reaper Assistant - Proprietary License
+
+Copyright (c) 2026 Michael Andrew Ramsay III (GitHub: Erouy). All rights reserved.
+
+1. OWNERSHIP
+
+   The Reaper Assistant software, including its source code, object code,
+   documentation, specifications, the Soul Block SDK, and all associated
+   files in this repository (together, the "Software"), is the exclusive
+   property of the copyright holder named above (the "Owner").
+
+2. NO LICENSE WITHOUT WRITTEN PERMISSION
+
+   No one may use, copy, modify, merge, publish, distribute, sublicense,
+   sell, or create derivative works of the Software, in whole or in part,
+   except with the Owner's prior written permission. Permission may be
+   given, for example, through a signed Tester Agreement or Contributor
+   Agreement (see the `legal/` folder). Any permission is limited to the
+   scope stated in that written grant and may be revoked as stated there.
+
+   Access to this repository does not by itself grant any license.
+
+3. THIRD-PARTY SOUL BLOCKS ARE NOT COVERED
+
+   Reaper is designed to run programs written by other people ("Soul
+   Blocks") and to link them together ("Tethers" forming "the Shroud").
+
+   a. Code written by third parties remains the property of its authors
+      and stays under whatever license those authors chose. The Owner
+      claims no ownership of it, and this License places no restrictions
+      on it, whether or not it is harvested into, run by, or tethered
+      inside Reaper.
+
+   b. A third party who writes a Soul Block may implement the Reaper
+      protocol and manifest format in their own code without any
+      permission from the Owner.
+
+4. LIMITED PERMISSION TO USE THE SOUL BLOCK SDK
+
+   Anyone who has been given access to the Software may use the Soul Block
+   SDK solely to build, run, and distribute Soul Blocks, and may
+   redistribute the SDK unmodified only as part of such a Soul Block. This
+   permission does not extend to any other part of the Software, and it
+   does not permit modifying the SDK or offering it on its own. A Soul
+   Block built with the SDK remains its author's property under section 3;
+   only the SDK code itself remains the Owner's.
+
+5. GENERATED OUTPUT
+
+   Adapters, Tethers, and other files that the Software generates for a
+   user on that user's machine belong to that user, except for any portion
+   of the Software they contain, which remains subject to this License.
+
+6. NO WARRANTY
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE OWNER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
+   FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OF OR OTHER
+   DEALINGS IN THE SOFTWARE.
+
+7. CONTACT
+
+   To request permission, contact the Owner through GitHub (@Erouy).

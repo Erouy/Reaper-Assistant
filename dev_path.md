@@ -126,6 +126,8 @@ The core differentiator.
 - [ ] #45 Packaging + installation · L
 - [ ] #46 First-run setup wizard · M
 - [ ] #47 Friends alpha test plan · S
+- [ ] #55 Revisit licensing before public launch · M
+- [ ] #56 Trademark and name check for "Reaper" · S
 
 ### Backlog · [milestone](https://github.com/Erouy/Reaper-Assistant/milestone/9)
 Not on the critical path. Pull these in when they become relevant.
