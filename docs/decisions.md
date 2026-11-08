@@ -54,3 +54,9 @@ A Soul Block is made by the user, for their own assistant, and stays on their ma
 
 **D17: Harvest from a git URL or a local folder** · 2026-11-08 · Accepted
 `reaper harvest <git-url>` clones a repo. `reaper harvest <path>` uses a folder already on the machine (your own scripts, a downloaded program, a block someone sent you). Both go through the same validate → approve → install flow. Later sources (a Workshop download, a single file, an archive) plug into the same step.
+
+**D18: A block's data lives outside its code folder** · 2026-11-08 · Accepted (#6)
+Each block gets `~/.reaper/data/<block>/`, passed to it as `REAPER_DATA_DIR`, and must treat its own folder in the Crypt as read-only. Considered keeping data inside `crypt/<block>/` (the original sketch), but then updating (#18) or re-harvesting a block has to carefully avoid deleting the user's data, and a shared block folder could accidentally include someone's personal data. With a separate folder, code can be replaced freely, and `release` can ask whether to keep the data.
+
+**D19: Manifest v0 is small and strict** · 2026-11-08 · Accepted (#6)
+`soul.toml` uses a tiny type vocabulary (`string`, `int`, `float`, `bool`, `datetime`, `object`, `list[T]`, `any`, `null`), one naming rule for everything (`^[a-z][a-z0-9_]*$`), and treats unknown keys as errors with a "did you mean" hint. Small and strict because a small local model has to write these files in Phase 5: fewer choices means fewer mistakes, and strict checking turns its mistakes into clear errors the repair loop (#40) can act on, instead of blocks that load but quietly misbehave. The types map directly onto JSON Schema, so MCP and LLM tool calls stay easy.
