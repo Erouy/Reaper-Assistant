@@ -9,14 +9,13 @@ Thanks for helping. Reaper is **proprietary** (see [LICENSE](LICENSE)), so a cou
 | A **tester** (using Reaper, reporting bugs) | A signed [Tester Agreement](legal/TESTER_AGREEMENT.md). Keep unreleased features private. |
 | A **contributor** (code, docs, anything merged) | A signed [Contributor Agreement](legal/CONTRIBUTOR_AGREEMENT.md) **before your first PR is merged**. Fill in the signature block and send it to the Owner. |
 
-Soul Blocks you write for yourself are **not** contributions. They stay yours under your own license (D13 in [docs/decisions.md](docs/decisions.md)).
+Soul Blocks you harvest or write for your own assistant are **not** contributions. They stay yours under your own license (D13 in [docs/decisions.md](docs/decisions.md)).
 
 ## Reporting bugs and ideas
 
 Open an issue and pick a template:
 - **Bug report:** something is broken
 - **Feature request:** an idea for Reaper itself
-- **Soul Block request:** a program you'd like Reaper to harvest
 
 Include the output of `reaper --version`.
 

@@ -54,5 +54,5 @@ body:
   - type: input
     id: block
     attributes:
-      label: Soul Block involved (if any)
-      description: Name and source URL of the block, if the bug involves one.
+      label: Soul Block or program involved (if any)
+      description: The block, or the program you were harvesting, and where it came from (URL or path).
