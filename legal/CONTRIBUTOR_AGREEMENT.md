@@ -27,6 +27,6 @@ The Owner may, but doesn't have to, credit the Contributor (for example in relea
 
 ---
 
-**Owner:** ______________________ Date: __________
+**Owner:** Michael Andrew Ramsay III Date: 11/7/2026
 
-**Contributor:** ______________________ Date: __________ GitHub username: __________
+**Contributor:** Michael Andrew Ramsay III Date: 11/7/2026 GitHub username: Erouy
