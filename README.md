@@ -11,3 +11,11 @@ There are many assistants out there, but most feel rigid, or the modular ones ar
 How
 Reaper will run a local LLM that is intelligent enough to bridge features, run tests, and verify that the newly created feature runs as the user specified.
 
+
+## Docs
+- [dev_path.md](dev_path.md) - roadmap and where to start
+- [docs/vision.md](docs/vision.md) - what makes Reaper different, prior art, feasibility
+- [docs/glossary.md](docs/glossary.md) - Soul Blocks, Harvest, Tethers, the Shroud
+- [docs/architecture.md](docs/architecture.md) - how it fits together
+- [docs/decisions.md](docs/decisions.md) - why things are the way they are
+- [docs/hardware.md](docs/hardware.md) - local LLM and hardware notes

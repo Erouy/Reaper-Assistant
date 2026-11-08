@@ -1,0 +1,30 @@
+# Glossary
+
+Reaper's vocabulary. Names marked *(working name)* are not final yet, see issue #5.
+
+| Term | Meaning |
+|---|---|
+| **Reaper** | The assistant core. By itself it has very few features. It loads, runs, and connects Soul Blocks. |
+| **Soul Block** | One program or feature Reaper can use: a clock, a calendar, an aim trainer. Usually someone else's repo. Described by a `soul.toml` manifest. |
+| **Native block** | A Soul Block written to speak the Reaper protocol directly (usually using the SDK). |
+| **Wrapped block** | A program that knows nothing about Reaper, plus an **adapter** that translates between it and the Reaper protocol. In Phase 5, the LLM writes adapters. |
+| **Adapter** | The glue code inside a wrapped block. For example, it turns `list_events(start, end)` into `mycal.exe --from ... --to ...` and parses the output. |
+| **Manifest** (`soul.toml`) | The file that describes a block: name, how to run it, its actions, events, and permissions. |
+| **Action** | Something a block can do when asked: `calendar.add_event`. Request → response. |
+| **Event** | Something a block announces on its own: `clock.minute`, `calendar.event_added`. |
+| **Harvest** | Installing a Soul Block, for example `reaper harvest https://github.com/friend/clock`. Later this also includes the AI generating an adapter for it. |
+| **Release** | Uninstalling a Soul Block. *(working name)* |
+| **The Crypt** | The folder where harvested blocks live: `~/.reaper/crypt/`. |
+| **Tether** *(working name)* | A link between blocks: *when* something happens in one (an event or a schedule), *do* something with others. A small Python file. Example: "on `clock.minute`, check `calendar` for events in 10 min, then `notify.send`." |
+| **The Shroud** *(working name)* | The whole web of Soul Blocks and the Tethers between them. `reaper shroud` draws it. |
+| **Provenance** | Who or what produced a block or tether: human author, or model + prompt version + date. |
+
+## Name candidates for the links and the web
+
+You asked for themed names for the "threads between features" idea:
+
+- **Tether** / **the Shroud** *(current pick)*. A soul tethered to something is an existing piece of folklore, and a shroud is woven cloth, so a web made of tethers fits. Both are short, which matters because they become CLI commands (`reaper tether ...`, `reaper shroud`).
+- **Soul Thread** / **the Weave**. The most literal match to "threads." The downside is that "thread" already means something in programming (concurrency), which gets confusing in code.
+- **Pact** / **the Covenant**. Pacts are agreements you approve, which matches the human-review step. More dramatic, less obviously "a link."
+- **Binding** / **the Veil**. Neutral and clear, with less character.
+- **Rite** / **the Ritual**. A tether as a ritual you perform. Fun, but a little vague.
