@@ -16,6 +16,7 @@ Reaper will run a local LLM that is intelligent enough to bridge features, run t
 
 ## Docs
 - [dev_path.md](dev_path.md) - roadmap and where to start
+- [CONTRIBUTING.md](CONTRIBUTING.md) - how to report bugs, branch, test, and open a PR
 - [docs/vision.md](docs/vision.md) - what makes Reaper different, prior art, feasibility
 - [docs/glossary.md](docs/glossary.md) - Soul Blocks, Harvest, Tethers, the Shroud
 - [docs/architecture.md](docs/architecture.md) - how it fits together

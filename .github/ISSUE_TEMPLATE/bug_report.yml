@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in Reaper is broken or behaves unexpectedly.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please don't paste passwords, tokens, or private files.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands you ran, one per line.
+      placeholder: |
+        reaper harvest https://github.com/friend/clock
+        reaper call clock now
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output / error message
+      description: Paste the full terminal output. Logs are in ~/.reaper/logs/ if they exist.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Reaper version
+      description: Output of `reaper --version`
+      placeholder: reaper 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+        - macOS
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: block
+    attributes:
+      label: Soul Block involved (if any)
+      description: Name and source URL of the block, if the bug involves one.
