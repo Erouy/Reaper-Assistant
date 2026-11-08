@@ -13,6 +13,7 @@ The roadmap for Reaper, from an empty repo to a modular assistant that harvests 
 | [docs/architecture.md](docs/architecture.md) | How the pieces fit: manifest, protocol, core, tethers, security |
 | [docs/decisions.md](docs/decisions.md) | Why we chose Python, CLI-first, JSON-RPC, etc. |
 | [docs/hardware.md](docs/hardware.md) | Local LLM sizing, your RTX 3080, whether to add the Tesla |
+| [docs/organizations.md](docs/organizations.md) | Endgame: company-managed assistants (paid org tier) |
 
 ---
 
@@ -133,6 +134,9 @@ The core differentiator.
 ### Backlog · [milestone](https://github.com/Erouy/Reaper-Assistant/milestone/9)
 Not on the critical path. Pull these in when they become relevant.
 - #48 C++ sample block · #49 Desktop app · #50 Web UI with login · #51 GUI-app harvesting research · #52 Block registry · #53 Block signing · #54 Voice interface
+
+**Endgame: Reaper for Organizations** · epic #61 · see [docs/organizations.md](docs/organizations.md). Companies spec the functions their employees' assistants get. Starts after Phase 7.
+- #62 Org profile spec (`profile.toml`) · M · #63 Deploy profiles to employee machines · L · #64 Org audit log + compliance · M · #65 Business model + pricing research · M
 
 ---
 
