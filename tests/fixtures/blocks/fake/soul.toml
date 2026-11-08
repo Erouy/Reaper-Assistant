@@ -1,0 +1,56 @@
+spec = "0"
+
+[block]
+name        = "fake"
+version     = "0.0.1"
+description = "A test block that can misbehave on purpose (tests/test_process.py)."
+
+[run]
+command = ["{python}", "fake.py"]
+
+[[actions]]
+name        = "echo"
+description = "Return the value it was given."
+params      = { value = "any" }
+
+[[actions]]
+name        = "sleep"
+description = "Wait, then return 'slept'."
+params      = { seconds = "float" }
+returns     = "string"
+
+[[actions]]
+name        = "crash"
+description = "Exit with code 3 without answering."
+
+[[actions]]
+name        = "garbage"
+description = "Print a line that isn't JSON to stdout."
+
+[[actions]]
+name        = "emit"
+description = "Emit the event it is given, then return."
+params      = { name = "string", payload = "object?" }
+
+[[actions]]
+name        = "fail"
+description = "Answer with error 1000."
+
+[[actions]]
+name        = "env"
+description = "Return its working directory and REAPER_* variables."
+returns     = "object"
+
+[[actions]]
+name        = "wrong_type"
+description = "Return a string although the manifest promises an object."
+returns     = "object"
+
+[[actions]]
+name        = "unknown_id"
+description = "Answer a request id that was never sent."
+
+[[events]]
+name        = "ping"
+description = "Emitted by 'emit'."
+payload     = { n = "int" }
