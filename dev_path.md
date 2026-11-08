@@ -128,12 +128,13 @@ The core differentiator.
 - [ ] #45 Packaging + installation · L
 - [ ] #46 First-run setup wizard · M
 - [ ] #47 Friends alpha test plan · S
+- [ ] #69 Starter Soul Blocks: pre-made, pre-tested set · M
 - [ ] #55 Revisit licensing before public launch · M
 - [ ] #56 Trademark and name check for "Reaper" · S
 
 ### Backlog · [milestone](https://github.com/Erouy/Reaper-Assistant/milestone/9)
 Not on the critical path. Pull these in when they become relevant.
-- #48 C++ sample block · #49 Desktop app · #50 Web UI with login · #51 GUI-app harvesting research · #52 Block registry · #53 Block signing · #54 Voice interface
+- #48 C++ sample block · #49 Desktop app · #50 Web UI with login · #51 GUI-app harvesting research · #52 The Workshop (share + download Soul Blocks) · #53 Block signing · #54 Voice interface
 
 **Endgame: Reaper for Organizations** · epic #61 · see [docs/organizations.md](docs/organizations.md). Companies spec the functions their employees' assistants get. Starts after Phase 7.
 - #62 Org profile spec (`profile.toml`) · M · #63 Deploy profiles to employee machines · L · #64 Org audit log + compliance · M · #65 Business model + pricing research · M

@@ -48,3 +48,9 @@ Links between Soul Blocks are Tethers, and the whole web is the Shroud. CLI verb
 
 **D15: CLI verbs are `release`, `wake` and `rest`, with hidden plain aliases** · 2026-11-08 · Accepted (#5)
 `reaper release <block>` uninstalls (the opposite of `harvest`). `reaper wake` and `reaper rest` start and stop the background daemon (#28), and "Reaper is awake" reads naturally in `reaper status`. Considered banish and exorcise (too harsh or long to type), rise/slumber and summon/dismiss (less obvious; "summon" could sound like calling a block), and plain words (lose the theme). Plain aliases (`install`, `uninstall`, `start`, `stop`) also work but are hidden from `--help`, so the docs stay themed while new users and testers can still guess a command.
+
+**D16: Soul Blocks are local by default, portable, and shareable by choice** · 2026-11-08 · Accepted
+A Soul Block is made by the user, for their own assistant, and stays on their machine. Every block is packaged to be self-contained (manifest, adapter, tests, provenance, no machine-specific paths), so it works in any other Reaper. A user may *choose* to share a block. The long-term home for sharing is the Workshop (#52), a site like Steam Workshop where people upload and download blocks, with signing (#53). Pre-made, well-tested starter blocks (#69) exist for people who'd rather download than generate, and anyone can contribute their own. Shared blocks stay their author's property (D13).
+
+**D17: Harvest from a git URL or a local folder** · 2026-11-08 · Accepted
+`reaper harvest <git-url>` clones a repo. `reaper harvest <path>` uses a folder already on the machine (your own scripts, a downloaded program, a block someone sent you). Both go through the same validate → approve → install flow. Later sources (a Workshop download, a single file, an archive) plug into the same step.
