@@ -2,7 +2,7 @@
 
 ## The idea in one paragraph
 
-Reaper is a **modular, offline assistant**. On its own it does almost nothing. Its power comes from **Soul Blocks**: programs other people wrote (a clock, a calendar, an aim trainer) that you download from wherever they live. When Reaper **harvests** a Soul Block, it turns that program into a feature it can use, even if the program was never designed to work with Reaper. It then **tethers** unrelated blocks together into new features ("remind me before calendar events" from a clock and a calendar written in different languages by different people). The result is a web of features, **the Shroud**, built around what each user actually wants. All of this runs on a local LLM, so nothing leaves the user's machine.
+Reaper is a **modular, offline assistant**. On its own it does almost nothing. Its power comes from **Soul Blocks**. The user picks any program they want in their assistant (a clock, a calendar, an aim trainer, their own script or someone else's repo), and Reaper **harvests** it: it turns that program into a Soul Block, a feature the assistant can use, even if the program was never designed to work with Reaper. Soul Blocks are made **locally, by each user, for their own assistant**. They stay on the user's machine unless the user chooses to share them. It then **tethers** unrelated blocks together into new features ("remind me before calendar events" from a clock and a calendar written in different languages by different people). The result is a web of features, **the Shroud**, built around what each user actually wants. All of this runs on a local LLM, so nothing leaves the user's machine.
 
 ## Why it's different
 
@@ -51,6 +51,6 @@ The key design choice that makes it feasible on a home PC: **the LLM works at bu
 ## Long-term direction
 
 - Interfaces: CLI first, then a desktop app, then a web UI with login (#49, #50).
-- Distribution: friends alpha (Phase 7), then a block registry (#52) with signing (#53).
+- Distribution: friends alpha (Phase 7) with a set of pre-made, well-tested starter blocks (#69), then **the Workshop** (#52): a website, like Steam Workshop, where users can share Soul Blocks they made and download other people's, with signing (#53). Sharing is always opt-in (D16).
 - Organizations (endgame): companies define the blocks, tethers and permission rules their employees' assistants get, and roll them out to staff. This would be a second market alongside consumers, not a replacement: same app, optional company layer. See [organizations.md](organizations.md) and #61.
 - Business model ideas for later: open-core (free core + SDK, paid hosted registry or pro features), or a one-time paid app. The license choice (#1) should leave these options open.

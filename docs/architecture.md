@@ -129,7 +129,7 @@ def remind(event, blocks, state):
 
 ```
 reaper harvest <url>
-  1. clone into ~/.reaper/crypt/<name>
+  1. clone (git URL) or copy (local folder) into ~/.reaper/crypt/<name>
   2. soul.toml present? ── yes ─► validate ─┐
         │ no (Phase 5+)                      │
         ▼                                    │
