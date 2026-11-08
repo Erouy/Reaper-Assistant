@@ -1,0 +1,18 @@
+# expect: permissions.network: must be true or false, got a string
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "0.1.0"
+description = "Tells the time."
+
+[run]
+command = ["{python}", "main.py"]
+
+[permissions]
+network = "yes"
+
+[[actions]]
+name        = "now"
+description = "Get the current time."
+returns     = "object"

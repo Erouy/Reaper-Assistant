@@ -1,0 +1,16 @@
+# expect: block.name: 'aim-trainer' is not a valid name
+# expect: try 'aim_trainer'
+spec = "0"
+
+[block]
+name        = "aim-trainer"
+version     = "0.1.0"
+description = "Tells the time."
+
+[run]
+command = ["{python}", "main.py"]
+
+[[actions]]
+name        = "now"
+description = "Get the current time."
+returns     = "object"

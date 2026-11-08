@@ -1,0 +1,15 @@
+# expect: run.command[0]: a placeholder must be a whole item, got '{python}3'
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "0.1.0"
+description = "Tells the time."
+
+[run]
+command = ["{python}3", "main.py"]
+
+[[actions]]
+name        = "now"
+description = "Get the current time."
+returns     = "object"

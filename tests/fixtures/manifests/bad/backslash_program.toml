@@ -1,0 +1,15 @@
+# expect: run.command[0]: use / as the path separator: 'bin/clock'
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "0.1.0"
+description = "Tells the time."
+
+[run]
+command = ['bin\clock']
+
+[[actions]]
+name        = "now"
+description = "Get the current time."
+returns     = "object"

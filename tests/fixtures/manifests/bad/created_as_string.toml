@@ -1,0 +1,18 @@
+# expect: provenance.created: must be a TOML date without quotes, e.g. created = 2026-11-08
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "0.1.0"
+description = "Tells the time."
+
+[run]
+command = ["{python}", "main.py"]
+
+[provenance]
+created = "2026-11-08"
+
+[[actions]]
+name        = "now"
+description = "Get the current time."
+returns     = "object"
