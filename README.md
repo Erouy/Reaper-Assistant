@@ -1,2 +1,13 @@
 # Reaper-Assistant
 Reaper is a modular assistant. The Idea is that the assistant itself as a base package doesn't actually really have many functions. However, it can automatically interface with other applications and features created by others, and bridge those apps for one big functionality.
+New here? See dev_path.md.
+
+What
+A assistant that can download other applications and automatically make them features useable by the assistant itself. These features can be something as simple as a calendar app, or something like an aim trainer for a fps game. The main idea is that any feature you add, can be added simply by linking a repo, and Reaper will make it a function of your modular assistant. It can also take 2 completely different features / programs and make them work together by creating features, or improving existing ones that utilize any available features.
+
+Why
+There are many assistants out there, but most feel rigid, or the modular ones are really only developed to suit a single users personal needs. Reaper is a modular assistant that can help anyone simply by curating the features one wishes to have available to them.
+
+How
+Reaper will run a local LLM that is intelligent enough to bridge features, run tests, and verify that the newly created feature runs as the user specified.
+
