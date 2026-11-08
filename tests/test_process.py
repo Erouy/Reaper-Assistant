@@ -262,6 +262,23 @@ def test_events_reach_the_handler(fake: BlockProcess, events: list[BlockEvent]) 
     assert events[0].full_name == "fake.ping"
 
 
+def test_event_right_after_handshake_is_not_too_early(manifest: Manifest, tmp_path: Path) -> None:
+    """Regression: the reader thread used to see this event before start() said 'ready'."""
+    for _ in range(5):  # it was a race, so try a few times
+        seen: list[BlockEvent] = []
+        block = start(manifest, tmp_path, "--event-after-init", on_event=seen.append)
+        try:
+            # The event may arrive a moment after start() returns; that's fine. What
+            # matters is that it arrives, and that the block wasn't killed for it.
+            deadline = time.monotonic() + 5
+            while not seen and time.monotonic() < deadline:
+                time.sleep(0.01)
+            assert block.running
+            assert seen == [BlockEvent("fake", "ping", {"n": 0})]
+        finally:
+            block.stop()
+
+
 def test_undeclared_events_are_dropped(
     fake: BlockProcess, events: list[BlockEvent], caplog: pytest.LogCaptureFixture
 ) -> None:

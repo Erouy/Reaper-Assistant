@@ -189,8 +189,12 @@ class BlockProcess:
         self.python = python
 
         self._proc: subprocess.Popen[bytes] | None = None
-        # "new" -> "starting" -> "ready" -> "stopping" -> "stopped"; or "dead" on failure.
+        # "new" -> "starting" -> "answered" -> "ready" -> "stopping" -> "stopped",
+        # or "dead" on failure. "answered": the block has answered initialize (so it
+        # may emit events now) but start() hasn't finished checking the answer yet.
         self._state = "new"
+        self._init_id: int | None = None
+        self._early_events: list[BlockEvent] = []  # events while "answered"
         self._failure: BlockError | None = None  # why it died, for later calls
         self._lock = threading.Lock()  # guards _pending, _abandoned, _state, stdin writes
         self._ids = itertools.count(1)
@@ -249,7 +253,7 @@ class BlockProcess:
         self._spawn_thread(self._read_stderr, "stderr")
 
         try:
-            _, handshake = self._request(
+            self._init_id, handshake = self._request(
                 "initialize", {"spec": SPEC, "reaper": __version__, "block": self.name}
             )
             reply = handshake.result(timeout)
@@ -276,11 +280,15 @@ class BlockProcess:
             self._abort()
             raise
         with self._lock:
-            if self._state == "starting":
+            if self._state == "answered":
                 self._state = "ready"
+            early, self._early_events = self._early_events, []
         if self._state != "ready":
+            self._abort()
             raise BlockStartError(f"block '{self.name}' failed to start: {self._failure}")
         log.debug("%s: ready (pid %s)", self.name, self.pid)
+        for event in early:  # events it emitted right after answering initialize
+            self._deliver(event)
 
     def stop(self, grace: float = SHUTDOWN_GRACE) -> None:
         """Ask the block to shut down; kill it if it hasn't exited after ``grace`` s."""
@@ -453,6 +461,11 @@ class BlockProcess:
             future = self._pending.pop(request_id, None) if isinstance(request_id, int) else None
             late = request_id in self._abandoned
             self._abandoned.discard(request_id)
+            if request_id == self._init_id and self._state == "starting" and has_result:
+                # From here on the block may emit events. Mark it on this (reader)
+                # thread, before reading the next line, or an event sent right after
+                # the answer would look like it came too early.
+                self._state = "answered"
         if future is None:
             if late:
                 log.info("%s: dropped a late answer to request %s", self.name, request_id)
@@ -494,6 +507,13 @@ class BlockProcess:
             )
         event = BlockEvent(self.name, name, payload)
         log.info("event %s %s", event.full_name, json.dumps(payload, ensure_ascii=False))
+        with self._lock:
+            if self._state == "answered":  # start() delivers it once the handshake checks out
+                self._early_events.append(event)
+                return
+        self._deliver(event)
+
+    def _deliver(self, event: BlockEvent) -> None:
         if self.on_event is not None:
             try:
                 self.on_event(event)

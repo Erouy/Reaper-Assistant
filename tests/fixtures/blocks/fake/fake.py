@@ -7,6 +7,7 @@ Flags (added to run.command by the tests):
   --extra-action     report an action the manifest doesn't have
   --bad-spec         refuse initialize with error 1002
   --ignore-shutdown  answer shutdown but keep running, and ignore closed stdin
+  --event-after-init emit an event straight after answering initialize
   --crlf             end lines with \\r\\n, like Windows text mode
 
 Each request is handled on its own thread, so a slow 'sleep' doesn't hold up
@@ -63,6 +64,14 @@ def handle(message):
         if "--extra-action" in flags:
             actions.append("secret")
         reply(request_id, {"spec": "0", "actions": actions, "events": ["ping"]})
+        if "--event-after-init" in flags:
+            send(
+                {
+                    "jsonrpc": "2.0",
+                    "method": "event",
+                    "params": {"name": "ping", "payload": {"n": 0}},
+                }
+            )
     elif method == "shutdown":
         reply(request_id, None)
         if "--ignore-shutdown" not in flags:
