@@ -1,0 +1,35 @@
+name: Feature request
+description: An idea for Reaper itself (core, CLI, tethers, harvesting...).
+title: "Feature: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: Describe the goal or problem, not just the solution.
+      placeholder: I want Reaper to remind me before calendar events, but...
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How you imagine it working. Example commands welcome.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried or considered?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area (if you know)
+      options:
+        - Not sure
+        - CLI
+        - Soul Blocks / SDK
+        - Harvesting
+        - Tethers / the Shroud
+        - Local LLM
+        - Security / permissions
+        - Organizations
