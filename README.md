@@ -20,5 +20,15 @@ Reaper will run a local LLM that is intelligent enough to bridge features, run t
 - [docs/decisions.md](docs/decisions.md) - why things are the way they are
 - [docs/hardware.md](docs/hardware.md) - local LLM and hardware notes
 
+## Development
+Requires [uv](https://docs.astral.sh/uv/).
+```
+uv sync              # create .venv and install dev tools
+uv run reaper --version
+uv run pytest        # tests
+uv run ruff check    # lint
+uv run ruff format   # format
+```
+
 ## License
 Proprietary, all rights reserved. See [LICENSE](LICENSE). Soul Blocks written by others remain their authors' property under their own licenses. Testers and contributors: see [legal/](legal/).
