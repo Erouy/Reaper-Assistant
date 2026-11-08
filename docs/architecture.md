@@ -106,6 +106,12 @@ wrapped:  core ⇄ [ adapter (Python + SDK) ] ── runs ──► unaware prog
 
 For a wrapped block, the adapter is the only Reaper-specific code. Phase 2 (#23) writes one by hand. Phase 5 (#38) has the LLM write them.
 
+### Running a block (`reaper.process`, #10)
+
+`BlockProcess` starts a block from its manifest, performs the handshake, and turns `call("list_events", {...})` into a request. Before anything is sent, it checks the params against the manifest. It waits for the answer with a time limit (the manifest's `timeout`, else `calls.timeout`), and passes events to a callback. A crash, a timeout or a stray line on stdout becomes a clear Python exception (`BlockCrashed`, `CallTimeout`, `ProtocolViolation`, ...) that names the block, and includes its last stderr lines when it crashed. `BlockManager` runs several blocks by name. Each block has two helper threads, one per output pipe (D22). In v0 nothing restarts automatically.
+
+Known v0 limit: killing a block kills only its own process. If a wrapped block starts another program and then crashes, that program can keep running. Windows Job Objects (or process groups on Linux) fix this, and belong with sandboxing (#21).
+
 ## Tethers (finalized in #26)
 
 A tether is a small Python file:

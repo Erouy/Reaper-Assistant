@@ -66,3 +66,6 @@ Considered (a) MCP as-is, (b) MCP plus Reaper extensions, and (c) our own small 
 
 **D21: The manifest loader uses plain dataclasses, not pydantic** · 2026-11-08 · Accepted (#9)
 The issue allowed either. Plain dataclasses keep Reaper free of runtime dependencies, which matters because it ships to friends' machines (Phase 7). They also let the error messages say exactly what we want: every problem at once, in file order, with a location like `actions.list_events.params.start` and a fix hint, instead of pydantic's generic validation errors. The cost is about 300 lines of hand-written checks, covered by one fixture per error.
+
+**D22: The process manager uses threads, not asyncio** · 2026-11-08 · Accepted (#10)
+Each running block gets two small threads: one reads its stdout and matches answers to calls by id, and one copies its stderr into the log. A call is a plain blocking function with a time limit (`block.call("now")`). asyncio would work too (and is fine on Windows), but everything that calls blocks is synchronous: the CLI now, and Tethers, whose planned API is `blocks.calendar.list_events(...)`. asyncio would push `async`/`await` into all of that code, and into code an LLM writes in Phase 6. Threads keep it simple. Revisit if the daemon (#28) needs to run hundreds of blocks at once.
