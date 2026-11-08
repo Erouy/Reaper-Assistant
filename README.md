@@ -20,6 +20,8 @@ Reaper will run a local LLM that is intelligent enough to bridge features, run t
 - [docs/vision.md](docs/vision.md) - what makes Reaper different, prior art, feasibility
 - [docs/glossary.md](docs/glossary.md) - Soul Blocks, Harvest, Tethers, the Shroud
 - [docs/architecture.md](docs/architecture.md) - how it fits together
+- [docs/spec/](docs/spec/) - the Soul Block spec: [manifest](docs/spec/soul-manifest.md) and [protocol](docs/spec/protocol.md)
+- [docs/python-sdk.md](docs/python-sdk.md) - writing a Soul Block in Python
 - [docs/decisions.md](docs/decisions.md) - why things are the way they are
 - [docs/hardware.md](docs/hardware.md) - local LLM and hardware notes
 - [docs/organizations.md](docs/organizations.md) - endgame: company-managed assistants
