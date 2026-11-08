@@ -13,7 +13,7 @@ Considered Python and C++ (your two strongest languages). Python wins because: t
 **D3: Soul Blocks run as separate processes** · 2026-11-07 · Accepted
 This allows any language, isolates crashes, makes sandboxing possible, and matches how real downloaded programs already run. The cost is per-message overhead, which is negligible for an assistant.
 
-**D4: Protocol is JSON-RPC 2.0 over stdio, one message per line** · 2026-11-07 · Accepted, revisit in #8
+**D4: Protocol is JSON-RPC 2.0 over stdio, one message per line** · 2026-11-07 · Accepted, confirmed by D20 (#8)
 Language-neutral, trivial to implement, easy to debug (it's readable text), and the same shape as MCP's stdio transport, so MCP compatibility stays cheap.
 
 **D5: Manifests are TOML (`soul.toml`)** · 2026-11-07 · Accepted
@@ -60,3 +60,6 @@ Each block gets `~/.reaper/data/<block>/`, passed to it as `REAPER_DATA_DIR`, an
 
 **D19: Manifest v0 is small and strict** · 2026-11-08 · Accepted (#6)
 `soul.toml` uses a tiny type vocabulary (`string`, `int`, `float`, `bool`, `datetime`, `object`, `list[T]`, `any`, `null`), one naming rule for everything (`^[a-z][a-z0-9_]*$`), and treats unknown keys as errors with a "did you mean" hint. Small and strict because a small local model has to write these files in Phase 5: fewer choices means fewer mistakes, and strict checking turns its mistakes into clear errors the repair loop (#40) can act on, instead of blocks that load but quietly misbehave. The types map directly onto JSON Schema, so MCP and LLM tool calls stay easy.
+
+**D20: Soul Blocks speak Reaper's own protocol, not MCP; MCP is reached through bridges** · 2026-11-08 · Accepted (#8)
+Considered (a) MCP as-is, (b) MCP plus Reaper extensions, and (c) our own small protocol with bridges. MCP (spec 2026-07-28) has no block-defined events, only a fixed list of notifications, and events are what Tethers run on. It also has no manifest or permissions, so `soul.toml` is needed either way. Its session model was replaced within a year, which every block and generated adapter would have to track. So blocks speak the small protocol in `docs/spec/protocol.md`, which is deliberately MCP-shaped (newline JSON-RPC, stderr logs, exit on closed stdin). MCP's ecosystem is reached through the core instead: MCP servers can run as blocks (`kind = "mcp"`, manifest generated from `tools/list`), and `reaper mcp` can expose Reaper's blocks to MCP hosts. Revisit if MCP adds named, subscribable server events. Full notes: `docs/research/mcp-spike.md`.
