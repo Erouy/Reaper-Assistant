@@ -1,0 +1,30 @@
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "0.1.0"
+description = "Tells the time, runs simple timers, and announces each new minute."
+authors     = ["Reaper"]
+
+[run]
+command = ["{python}", "main.py"]
+
+[[actions]]
+name        = "now"
+description = "Get the current local date and time: 'time' (ISO 8601 with UTC offset), 'timezone' (its name) and 'weekday' (e.g. 'Sunday')."
+returns     = "object"
+
+[[actions]]
+name        = "timer"
+description = "Wait the given number of seconds (0 to 3600), then return 'seconds', 'started' and 'finished'."
+returns     = "object"
+timeout     = 3610
+
+  [actions.params.seconds]
+  type        = "float"
+  description = "How long to wait, in seconds. At most 3600 (one hour)."
+
+[[events]]
+name        = "minute"
+description = "Emitted at the start of every minute while the block is running. 'time' is the minute that just started."
+payload     = { time = "datetime" }

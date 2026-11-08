@@ -313,7 +313,7 @@ Deliberately left out of v0. Each will get an issue when it matters:
 
 ## Appendix: the `clock` sample block
 
-The other Phase 1 sample block (#13), in Python using the SDK (#12):
+The other Phase 1 sample block (#13), in Python using the SDK (#12). This is a copy of `blocks/clock/soul.toml`. It uses the long form for `seconds`, so it can carry a description:
 
 ```toml
 spec = "0"
@@ -329,18 +329,21 @@ command = ["{python}", "main.py"]
 
 [[actions]]
 name        = "now"
-description = "Get the current local date and time, with its UTC offset and time zone name."
+description = "Get the current local date and time: 'time' (ISO 8601 with UTC offset), 'timezone' (its name) and 'weekday' (e.g. 'Sunday')."
 returns     = "object"
 
 [[actions]]
 name        = "timer"
-description = "Wait the given number of seconds (0 to 3600), then return when it finished."
-params      = { seconds = "float" }
+description = "Wait the given number of seconds (0 to 3600), then return 'seconds', 'started' and 'finished'."
 returns     = "object"
 timeout     = 3610
 
+  [actions.params.seconds]
+  type        = "float"
+  description = "How long to wait, in seconds. At most 3600 (one hour)."
+
 [[events]]
 name        = "minute"
-description = "Emitted at the start of every minute while the block is running."
+description = "Emitted at the start of every minute while the block is running. 'time' is the minute that just started."
 payload     = { time = "datetime" }
 ```
