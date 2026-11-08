@@ -6,7 +6,15 @@
 
 A company writes down the functions it wants every employee's assistant to have: its internal tools, approved Soul Blocks, and standard Tethers. It then rolls that setup out to staff. Each employee gets Reaper preloaded with the company's setup, plus whatever personal blocks the company allows.
 
-This is the clearest path to revenue: a **paid organization tier** on top of the personal product.
+**Reaper is a consumer product first, and this doesn't change that.** The org tier is an *addition*: the same app, with an optional company layer on top. Revenue can come from both markets:
+
+| | Consumers | Organizations |
+|---|---|---|
+| Who | Individuals curating their own assistant | Companies equipping their employees |
+| Gets | The full product: harvest, tether, the Shroud | The same, plus org profiles, admin control, audit |
+| Pays (ideas, see #65) | Free core and/or paid personal app / pro features | Paid org tier (per seat or per org) |
+
+**Rule: org features must never make the consumer experience worse.** A personal user never needs an org profile, never sees org settings, and gives up nothing so that companies can be supported.
 
 ## Why companies would want it
 

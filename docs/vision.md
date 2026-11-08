@@ -52,5 +52,5 @@ The key design choice that makes it feasible on a home PC: **the LLM works at bu
 
 - Interfaces: CLI first, then a desktop app, then a web UI with login (#49, #50).
 - Distribution: friends alpha (Phase 7), then a block registry (#52) with signing (#53).
-- Organizations (endgame): companies define the blocks, tethers and permission rules their employees' assistants get, and roll them out to staff. This is the main revenue idea, a paid org tier. See [organizations.md](organizations.md) and #61.
+- Organizations (endgame): companies define the blocks, tethers and permission rules their employees' assistants get, and roll them out to staff. This would be a second market alongside consumers, not a replacement: same app, optional company layer. See [organizations.md](organizations.md) and #61.
 - Business model ideas for later: open-core (free core + SDK, paid hosted registry or pro features), or a one-time paid app. The license choice (#1) should leave these options open.
