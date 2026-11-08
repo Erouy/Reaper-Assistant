@@ -1,0 +1,42 @@
+[project]
+name = "reaper"
+version = "0.1.0"
+description = "A modular, offline assistant that harvests Soul Blocks and tethers them together."
+authors = [
+    { name = "Erouy", email = "michael.ramsay@wsu.edu" }
+]
+readme = "README.md"
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = []
+classifiers = [
+    # Prevents accidental upload to PyPI (D12: proprietary).
+    "Private :: Do Not Upload",
+]
+
+[project.scripts]
+reaper = "reaper.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Only lint/format Python files, not code blocks inside the docs.
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+# E/F: pycodestyle + pyflakes, I: import sorting, B: bugbear, UP: pyupgrade
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
