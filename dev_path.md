@@ -2,7 +2,7 @@
 
 The roadmap for Reaper, from an empty repo to a modular assistant that harvests Soul Blocks and tethers them together. Every step is a GitHub issue, so you can spend each session closing one issue.
 
-> **Status:** Phase 0, nothing built yet. Update this line when a phase finishes.
+> **Status:** Phase 0 done (2026-11-08). Phase 1 next: start with #6. Update this line when a phase finishes.
 
 **Docs map**
 
