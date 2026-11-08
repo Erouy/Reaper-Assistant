@@ -61,9 +61,9 @@ Each phase ends with a **demo**, something you can actually run. If the demo wor
 The order matters. **Phases 1–3 contain no AI.** They build the system that the AI will later generate parts of. When the AI arrives in Phase 5, its job is precise ("produce a `soul.toml` and adapter that pass these tests"), and you already have a working assistant if the AI falls short.
 
 ### Phase 0: Foundations · [milestone](https://github.com/Erouy/Reaper-Assistant/milestone/1)
-- [ ] #2 Set up the Python project skeleton · S
+- [x] #2 Set up the Python project skeleton · S
 - [ ] #3 GitHub Actions CI (Windows + Linux) · S
-- [ ] #1 Choose a license · S
+- [x] #1 Choose a license · S
 - [ ] #5 Finalize theme names · S
 - [ ] #4 CONTRIBUTING.md + templates · S
 
