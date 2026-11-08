@@ -13,6 +13,7 @@ The roadmap for Reaper, from an empty repo to a modular assistant that harvests 
 | [docs/architecture.md](docs/architecture.md) | How the pieces fit: manifest, protocol, core, tethers, security |
 | [docs/decisions.md](docs/decisions.md) | Why we chose Python, CLI-first, JSON-RPC, etc. |
 | [docs/hardware.md](docs/hardware.md) | Local LLM sizing, your RTX 3080, whether to add the Tesla |
+| [docs/organizations.md](docs/organizations.md) | Endgame: company-managed assistants (paid org tier) |
 
 ---
 
@@ -36,6 +37,7 @@ Since Claude writes most of the code and you review it:
 1. Pick an issue. For a 5–10 h week, that's about one **L**, two or three **M**, or a handful of **S**.
 2. Tell Claude: *"Work on issue #N."* Claude creates a branch (`issue-N-short-name`), does the work, and opens a PR that says `Closes #N`.
 3. **You review the PR.** Read the diff, run `uv run pytest`, and try the feature. If you don't understand a piece, ask. Your job is to understand the system, not to type it.
+   - **Hand tests:** every PR with tests has a **Hand tests** section. Each automated test has a matching command you run yourself, with the expected output and exit code. Run each one and check that you get what it says. A green `pytest` alone isn't enough.
 4. Merge it, then tick the box below.
 
 Size labels: **S** ≤ 2 h · **M** 2–5 h · **L** 5–10 h (may get split into smaller issues).
@@ -62,10 +64,10 @@ The order matters. **Phases 1–3 contain no AI.** They build the system that th
 
 ### Phase 0: Foundations · [milestone](https://github.com/Erouy/Reaper-Assistant/milestone/1)
 - [x] #2 Set up the Python project skeleton · S
-- [ ] #3 GitHub Actions CI (Windows + Linux) · S
+- [X] #3 GitHub Actions CI (Windows + Linux) · S
 - [x] #1 Choose a license · S
-- [ ] #5 Finalize theme names · S
-- [ ] #4 CONTRIBUTING.md + templates · S
+- [X] #5 Finalize theme names · S
+- [X] #4 CONTRIBUTING.md + templates · S
 
 ### Phase 1: Core & First Soul Blocks · [milestone](https://github.com/Erouy/Reaper-Assistant/milestone/2)
 Single features that work on their own inside Reaper. No linking yet.
@@ -132,6 +134,9 @@ The core differentiator.
 ### Backlog · [milestone](https://github.com/Erouy/Reaper-Assistant/milestone/9)
 Not on the critical path. Pull these in when they become relevant.
 - #48 C++ sample block · #49 Desktop app · #50 Web UI with login · #51 GUI-app harvesting research · #52 Block registry · #53 Block signing · #54 Voice interface
+
+**Endgame: Reaper for Organizations** · epic #61 · see [docs/organizations.md](docs/organizations.md). Companies spec the functions their employees' assistants get. Starts after Phase 7.
+- #62 Org profile spec (`profile.toml`) · M · #63 Deploy profiles to employee machines · L · #64 Org audit log + compliance · M · #65 Business model + pricing research · M
 
 ---
 

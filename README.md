@@ -16,14 +16,30 @@ Reaper will run a local LLM that is intelligent enough to bridge features, run t
 
 ## Docs
 - [dev_path.md](dev_path.md) - roadmap and where to start
+- [CONTRIBUTING.md](CONTRIBUTING.md) - how to report bugs, branch, test, and open a PR
 - [docs/vision.md](docs/vision.md) - what makes Reaper different, prior art, feasibility
 - [docs/glossary.md](docs/glossary.md) - Soul Blocks, Harvest, Tethers, the Shroud
 - [docs/architecture.md](docs/architecture.md) - how it fits together
 - [docs/decisions.md](docs/decisions.md) - why things are the way they are
 - [docs/hardware.md](docs/hardware.md) - local LLM and hardware notes
+- [docs/organizations.md](docs/organizations.md) - endgame: company-managed assistants
+
+## Install for testing
+Until there's a real installer (#45), testers and developers both set up like this:
+
+1. Install [uv](https://docs.astral.sh/uv/). On Windows: `winget install astral-sh.uv`. Then open a new terminal.
+2. Clone this repo and, from inside it, run:
+   ```
+   uv tool install --editable .
+   ```
+3. Now `reaper` works from any folder:
+   ```
+   reaper --version
+   ```
+
+`--editable` means `reaper` always runs the code you have checked out, so switching branches or pulling changes takes effect immediately with no reinstall. (Adding a new dependency or command needs `uv tool install --editable . --reinstall`.) To remove it: `uv tool uninstall reaper`.
 
 ## Development
-Requires [uv](https://docs.astral.sh/uv/).
 ```
 uv sync              # create .venv and install dev tools
 uv run reaper --version

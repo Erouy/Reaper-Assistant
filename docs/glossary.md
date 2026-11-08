@@ -18,6 +18,7 @@ Reaper's vocabulary. Names marked *(working name)* are not final yet. Core names
 | **The Crypt** | The folder where harvested blocks live: `~/.reaper/crypt/`. |
 | **Tether** | A link between blocks: *when* something happens in one (an event or a schedule), *do* something with others. A small Python file. Example: "on `clock.minute`, check `calendar` for events in 10 min, then `notify.send`." |
 | **The Shroud** | The whole web of Soul Blocks and the Tethers between them. `reaper shroud` draws it. |
+| **Org profile** | *(working name)* A company's definition of what its employees' Reaper includes: required, allowed and banned blocks, bundled tethers, permission caps. Endgame feature, see `organizations.md`. |
 | **Provenance** | Who or what produced a block or tether: human author, or model + prompt version + date. |
 
 ## Name candidates for the links and the web

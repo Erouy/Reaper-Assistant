@@ -1,0 +1,51 @@
+name: Soul Block request
+description: A program you'd like Reaper to harvest and use.
+title: "Soul Block: "
+labels: ["area:soul-block"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest a program (yours or someone else's) for Reaper to harvest. These requests also become test cases for AI harvesting (Phase 5).
+  - type: input
+    id: url
+    attributes:
+      label: Where does it live?
+      description: Repo URL, download page, or the program's name.
+      placeholder: https://github.com/someone/their-program
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What does it do, and what would you want Reaper to use it for?
+      placeholder: It's a CLI timer. I'd want "start a 25 min focus timer" and to tether it to notify.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of program is it?
+      options:
+        - Command-line program / script
+        - Library or source code
+        - Has an API or MCP server
+        - Desktop app with a GUI only
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language / platform (if you know)
+      placeholder: Python, Node, C++, Windows-only...
+  - type: input
+    id: license
+    attributes:
+      label: Its license (if you know)
+      description: The program stays its author's property under its own license (D13). Knowing it up front helps.
+  - type: textarea
+    id: tethers
+    attributes:
+      label: Blocks you'd want to tether it with
+      placeholder: calendar, notify
