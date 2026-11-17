@@ -95,10 +95,12 @@ Single features that work on their own inside Reaper. No linking yet.
 - [ ] #24 `reaper doctor` · S
 
 ### Phase 3: Tethers & the Shroud · [milestone](https://github.com/Erouy/Reaper-Assistant/milestone/4)
-The web of features, hand-built.
+The web of features, hand-built. Tethers are Starlark files, type-checked against block manifests before they run (D18).
+- [ ] #83 Decision: Starlark tethers + tether checker · S
 - [ ] #25 Event bus · L
 - [ ] #26 Tether spec v0 · M
 - [ ] #27 Tether runner · L
+- [ ] #84 Tether checker v0 · L
 - [ ] #28 Background daemon · L
 - [ ] #29 Sample block: `notify` · M
 - [ ] #30 **Demo: clock + calendar reminder** · M
