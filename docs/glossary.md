@@ -18,7 +18,8 @@ Reaper's vocabulary. Names marked *(working name)* are not final yet. Core names
 | **Starter blocks** | Pre-made, well-tested Soul Blocks for people who'd rather download a block than have their assistant make one, and for testing (#69). Anyone can contribute their own. |
 | **The Workshop** | *(working name)* A website for sharing Soul Blocks, like Steam Workshop. Users upload blocks they made (opt-in) and download other people's (#52). |
 | **The Crypt** | The folder where harvested blocks live: `~/.reaper/crypt/`. |
-| **Tether** | A link between blocks: *when* something happens in one (an event or a schedule), *do* something with others. A small Python file. Example: "on `clock.minute`, check `calendar` for events in 10 min, then `notify.send`." |
+| **Tether** | A link between blocks: *when* something happens in one (an event or a schedule), *do* something with others. A small Starlark file (D18). Example: "on `clock.minute`, check `calendar` for events in 10 min, then `notify.send`." |
+| **Tether checker** | Checks a tether against the `soul.toml` of every block it loads, before the tether can be approved or run: unknown blocks or actions, wrong argument types, missing arguments. In Phase 6 its errors feed the LLM's repair loop (D18, #84). |
 | **The Shroud** | The whole web of Soul Blocks and the Tethers between them. `reaper shroud` draws it. |
 | **Org profile** | *(working name)* A company's definition of what its employees' Reaper includes: required, allowed and banned blocks, bundled tethers, permission caps. Endgame feature, see `organizations.md`. |
 | **Provenance** | Who or what produced a block or tether: human author, or model + prompt version + date. |

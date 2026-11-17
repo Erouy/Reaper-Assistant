@@ -54,3 +54,18 @@ A Soul Block is made by the user, for their own assistant, and stays on their ma
 
 **D17: Harvest from a git URL or a local folder** · 2026-11-08 · Accepted
 `reaper harvest <git-url>` clones a repo. `reaper harvest <path>` uses a folder already on the machine (your own scripts, a downloaded program, a block someone sent you). Both go through the same validate → approve → install flow. Later sources (a Workshop download, a single file, an archive) plug into the same step.
+
+**D18: Tethers are Starlark, type-checked against manifests** · 2026-11-17 · Accepted (#83)
+Tethers were planned as Python files (#26 and the first architecture draft). Python can't be sandboxed reliably in-process (#21): a tether could `import os` and do anything. Tethers are now written in **Starlark**, a Python dialect made for embedding (Bazel, Buck2) with no file, network or `import` access, so a tether can only act through the blocks handed to it. It still reads like Python, so people can review it easily and models already write it well.
+
+On top of that, a **tether checker** (#84) types every block call against the block's `soul.toml` before a tether is approved or run. It catches the mistakes a small local model makes (#42) before anything executes, and its errors feed the repair loop. A tether reaches blocks only through `load("@blocks", ...)`, so the `uses` rule (#27) becomes a scope rule: a block that isn't loaded isn't bound.
+
+Considered: Python with runtime `uses` checks (not sandboxable), Lua (its I/O must be stripped by hand, and models know it less well), YAML config like Home Assistant (too weak for real logic, which is why tethers are code), a brand-new language (no model has seen it, so generation suffers).
+
+Open questions, settled in #26 and #84:
+
+- How Starlark runs next to the Python core (D2): a Python binding, or a separate Rust process (starlark-rust) that speaks JSON-RPC like a block (D3).
+- Whether the checker can build on starlark-rust's optional type annotations and typechecker by turning each manifest into typed stubs, or must be written from scratch. Check this before writing one.
+- Exact syntax for registration, events and state.
+
+Affects #21, #26, #27, #41, #42, #43.

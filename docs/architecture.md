@@ -106,22 +106,36 @@ For a wrapped block, the adapter is the only Reaper-specific code. Phase 2 (#23)
 
 ## Tethers (finalized in #26)
 
-A tether is a small Python file:
+A tether is a small **Starlark** file (D18). Starlark is a Python dialect built to be embedded and sandboxed. It has no file, network or `import` access, so a tether can only affect the world through the blocks it was given. Draft syntax, finalized in #26:
 
 ```python
-from reaper.tether import tether, on
+# ~/.reaper/tethers/calendar-reminders.star
+load("@blocks", "calendar", "notify")
 
-@tether(name="calendar-reminders", uses=["clock", "calendar", "notify"])
-@on("clock.minute")
-def remind(event, blocks, state):
-    now = event.payload["time"]
-    for e in blocks.calendar.list_events(start=now, end=now.plus(minutes=10)):
-        if e["id"] not in state.announced:
-            blocks.notify.send(title="Coming up", body=e["title"])
-            state.announced.add(e["id"])
+def remind(event, state):
+    now = event.payload.time
+    for e in calendar.list_events(start = now, end = now + minutes(10)):
+        if e.id not in state.announced:
+            notify.send(title = "Coming up", body = e.title)
+            state.announced.add(e.id)
+
+tether(
+    name = "calendar-reminders",
+    on = "clock.minute",
+    handler = remind,
+)
 ```
 
-- A tether may only call the blocks listed in `uses`. Reaper enforces this, and the review screen shows it.
+```
+tether.star ─► parse ─► tether checker ─► review (D8) ─► runner
+                         │  uses soul.toml of
+                         │  every loaded block
+                         └─ errors ─► author, or the LLM repair loop (#42)
+```
+
+- **Scope is the permission.** A tether can call only the blocks it `load`s from `@blocks`, which replaces the old `uses=[...]` list. A block that isn't loaded isn't bound, so the tether can't even name it. The checker rejects it before run, and the runner only hands over loaded blocks (#27).
+- **Checked before approval.** The tether checker (#84) types every block call against that block's `soul.toml` actions (`params`, `returns`). It reports unknown blocks, unknown actions, wrong argument types and missing arguments, with line numbers. A tether that fails the check can't be enabled.
+- **Starlark limits.** No decorators, classes or `import`, and module-level values are frozen after loading. So registration is a plain `tether(...)` call, and state that lasts between runs (`state`) and helpers like `minutes()` come from the host.
 - Tethers are code rather than config because real links need logic (time windows, dedupe, formatting).
 - Generated tethers (Phase 6) are this same file format, so you can always read and edit them.
 
@@ -146,7 +160,7 @@ reaper harvest <url>
 ~/.reaper/            (override with REAPER_HOME)
   config.toml
   crypt/<block>/      harvested blocks + their data
-  tethers/*.py
+  tethers/*.star
   approvals.toml      permission decisions + provenance
   logs/
 ```
@@ -156,9 +170,9 @@ reaper harvest <url>
 | Threat | Mitigation | Issue |
 |---|---|---|
 | Malicious block from a repo | Permission prompt, sandbox, review | #19, #21 |
-| AI-generated code does damage | Tests run only in a sandbox, then human approval | #39, #41 |
+| AI-generated code does damage | Tests run only in a sandbox, then human approval. Tethers are Starlark, with no file or network access (D18) | #39, #41 |
 | Prompt injection via a program's README or source | Analyzer treats input as untrusted; LLM output is always reviewed, never auto-run | #37, #20 |
-| Tether calls blocks it shouldn't | `uses` enforced by the runner | #27 |
+| Tether calls blocks it shouldn't | Only `load`ed blocks are in scope: rejected by the tether checker before run, unbound at run time | #27, #84 |
 | Data leaving the machine | Core is offline; network is a per-block permission | #19 |
 
 Honest v0 note: permission enforcement before sandboxing (#21) is best-effort. The docs and UI must say so.
