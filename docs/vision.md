@@ -25,7 +25,7 @@ Reaper aims for **any program becomes a module, and any modules can be combined*
 
 **What's new in Reaper:** the combination of (1) automatically generating adapters for programs that were *not built to integrate*, (2) testing them before trusting them, (3) persistent, user-approved links between them, and (4) doing all of it offline on consumer hardware. Each piece exists somewhere. As far as we know, no well-known project combines them.
 
-**Strategic note:** compatibility with MCP could be a big advantage. If any existing MCP server works as a Soul Block, Reaper launches with an ecosystem of blocks, and its own strength (harvesting the programs that *aren't* MCP) adds on top. Issue #8 evaluates this.
+**Strategic note:** compatibility with MCP could be a big advantage. If any existing MCP server works as a Soul Block, Reaper launches with an ecosystem of blocks, and its own strength (harvesting the programs that *aren't* MCP) adds on top. Issue #8 evaluated this (D20): Soul Blocks keep their own small protocol, because MCP has no events, and Reaper reaches MCP through bridges (MCP servers as blocks, and Reaper as an MCP server).
 
 ## Is it a good idea?
 

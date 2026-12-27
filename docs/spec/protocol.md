@@ -1,6 +1,6 @@
 # Reaper protocol spec v0
 
-> **Status:** v0, draft. Anything may still change before v1. Written in #7. Compared with MCP in #8.
+> **Status:** v0, draft. Anything may still change before v1. Written in #7. Compared with MCP in #8 ([notes](../research/mcp-spike.md), D20).
 > Companion spec: [soul-manifest.md](soul-manifest.md) (the `soul.toml` that describes a block).
 
 This is how Reaper (the **core**) talks to a running Soul Block (the **block**). It is [JSON-RPC 2.0](https://www.jsonrpc.org/specification), one message per line, over the block's stdin and stdout. Any language that can read and write lines of JSON can implement it. The Python SDK (#12) implements the block side for Python, and the `calendar` sample (#14) implements it by hand in JavaScript in about 100 lines.
