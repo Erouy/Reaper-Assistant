@@ -72,26 +72,28 @@ payload     = { title = "string", start = "datetime" }
 
 Descriptions matter: in Phase 4 they become the tool descriptions the LLM reads. The spec also covers types, optional params, naming rules and the portability rules every block follows (D16).
 
-### Protocol: JSON-RPC 2.0, one JSON object per line (finalized in #7)
+### Protocol: JSON-RPC 2.0, one JSON object per line (spec: [docs/spec/protocol.md](spec/protocol.md))
 
 ```jsonc
 // core → block: handshake
-{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"spec":"0"}}
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"spec":"0","reaper":"0.1.0","block":"calendar"}}
 // block → core
-{"jsonrpc":"2.0","id":1,"result":{"spec":"0","actions":["add_event","list_events","remove_event"]}}
+{"jsonrpc":"2.0","id":1,"result":{"spec":"0","actions":["add_event","list_events","remove_event"],"events":["event_added"]}}
 
-// core → block: call an action
+// core → block: call an action (the method is the action name)
 {"jsonrpc":"2.0","id":2,"method":"list_events","params":{"start":"2026-11-08T00:00","end":"2026-11-09T00:00"}}
-{"jsonrpc":"2.0","id":2,"result":[{"title":"Exam 3","start":"2026-11-08T10:00"}]}
+{"jsonrpc":"2.0","id":2,"result":[{"id":"e1f0","title":"Exam 3","start":"2026-11-08T10:00:00-08:00","end":null}]}
 
 // block → core at any time: an event (a notification, so it has no id)
-{"jsonrpc":"2.0","method":"event","params":{"name":"event_added","payload":{"title":"Gym","start":"..."}}}
+{"jsonrpc":"2.0","method":"event","params":{"name":"event_added","payload":{"id":"e1f0","title":"Gym","start":"..."}}}
 
 // core → block
-{"jsonrpc":"2.0","id":3,"method":"shutdown"}
+{"jsonrpc":"2.0","id":3,"method":"shutdown","params":{}}
+{"jsonrpc":"2.0","id":3,"result":null}
 ```
 
 - stdout is reserved for protocol messages. **stderr is for logs**, and Reaper captures it.
+- A block must also exit when its stdin closes, the one shutdown signal that works on every OS.
 - This has the same shape as MCP's stdio transport on purpose (D4, #8).
 
 ### Native vs wrapped blocks
@@ -142,15 +144,28 @@ reaper harvest <url>
 
 ## Home folder
 
+Created on the first run of any `reaper` command (#16).
+
 ```
 ~/.reaper/            (override with REAPER_HOME)
-  config.toml
+  config.toml         settings; created with every line commented out
   crypt/<block>/      harvested blocks (code only, treated as read-only)
-  data/<block>/       each block's own data (REAPER_DATA_DIR)
-  tethers/*.py
-  approvals.toml      permission decisions + provenance
-  logs/
+  data/<block>/       each block's own data (REAPER_DATA_DIR, D18)
+  logs/reaper.log     rotating log: 1 MB, 3 old files kept
+  tethers/*.py        (Phase 3)
+  approvals.toml      permission decisions + provenance (Phase 2, #19)
 ```
+
+**Config is layered:** built-in defaults, then an org layer (future, #62), then the user's `config.toml`. Later layers win, one setting at a time. Unknown settings are errors with a "did you mean" hint, like the manifest (D19). v0 settings:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `log.level` | `"INFO"` | How much goes into `logs/reaper.log` |
+| `calls.timeout` | `30` | Seconds to wait for a block to answer, unless its manifest sets `timeout` |
+
+**Logs:** everything goes to `logs/reaper.log`. The terminal shows only warnings and errors, unless you pass `--verbose` (`-v`), which shows everything, and also writes DEBUG to the file. Each block's stderr is logged as `reaper.block.<name>`, at the level its line starts with (`INFO`, `WARNING`, ...), see the protocol spec.
+
+Known v0 limit: two Reaper processes writing one log at once (later: the daemon plus a CLI command) can make rotation fail on Windows, which can't rename an open file. Revisit with the daemon (#28).
 
 ## Security model (expanded in #20)
 
