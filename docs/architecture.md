@@ -37,7 +37,7 @@
 
 ## Soul Block contract
 
-### Manifest: `soul.toml` (draft, finalized in #6)
+### Manifest: `soul.toml` (spec: [docs/spec/soul-manifest.md](spec/soul-manifest.md))
 
 ```toml
 spec = "0"
@@ -49,12 +49,12 @@ description = "Stores events and answers questions about them."
 authors     = ["a friend"]
 
 [run]
-command = ["node", "src/main.js"]   # run from the block's folder
+command = ["node", "main.js"]       # run from the block's folder
 install = ["npm", "install"]        # optional, runs once at harvest after approval
 kind    = "native"                  # or "wrapped"
 
 [permissions]
-filesystem = ["block"]   # only its own folder
+filesystem = ["data"]    # read/write its own data folder (~/.reaper/data/calendar/)
 network    = false
 exec       = false       # may it launch other programs?
 
@@ -70,7 +70,7 @@ description = "Emitted after an event is created."
 payload     = { title = "string", start = "datetime" }
 ```
 
-Descriptions matter: in Phase 4 they become the tool descriptions the LLM reads.
+Descriptions matter: in Phase 4 they become the tool descriptions the LLM reads. The spec also covers types, optional params, naming rules and the portability rules every block follows (D16).
 
 ### Protocol: JSON-RPC 2.0, one JSON object per line (finalized in #7)
 
@@ -145,7 +145,8 @@ reaper harvest <url>
 ```
 ~/.reaper/            (override with REAPER_HOME)
   config.toml
-  crypt/<block>/      harvested blocks + their data
+  crypt/<block>/      harvested blocks (code only, treated as read-only)
+  data/<block>/       each block's own data (REAPER_DATA_DIR)
   tethers/*.py
   approvals.toml      permission decisions + provenance
   logs/
