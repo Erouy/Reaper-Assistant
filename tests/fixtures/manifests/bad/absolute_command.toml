@@ -1,0 +1,15 @@
+# expect: run.command[0]: 'C:\Tools\clock.exe' is an absolute path
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "0.1.0"
+description = "Tells the time."
+
+[run]
+command = ['C:\Tools\clock.exe']
+
+[[actions]]
+name        = "now"
+description = "Get the current time."
+returns     = "object"

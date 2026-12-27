@@ -1,0 +1,60 @@
+# Uses every key in the spec at least once.
+spec = "0"
+
+[block]
+name        = "aim_trainer"
+version     = "1.2.0-beta.1+build.5"
+description = "Wraps a friend's aim trainer so Reaper can start sessions and read scores."
+authors     = ["a friend", "Reaper"]
+license     = "MIT"
+homepage    = "https://example.com/aim-trainer"
+
+[run]
+command = ["{python}", "adapter/main.py", "--quiet"]
+install = ["{python}", "adapter/setup.py"]
+kind    = "wrapped"
+
+[permissions]
+filesystem = ["data"]
+network    = false
+exec       = true
+
+[provenance]
+made_by   = "reaper"
+source    = "https://github.com/friend/aim-trainer"
+generator = "reaper 0.5.0; qwen2.5-coder:7b; harvest-prompt v3"
+created   = 2026-11-08
+
+[[actions]]
+name        = "start_session"
+description = "Start a training session and return its id."
+params      = { mode = "string", minutes = "int?", targets = { type = "list[string]", description = "Target kinds." } }
+returns     = "string"
+timeout     = 5
+
+[[actions]]
+name        = "scores"
+description = "Scores from recent sessions, best first."
+returns     = "list[object]"
+
+  [actions.params.since]
+  type        = "datetime"
+  description = "Only sessions after this time."
+  optional    = true
+
+  [actions.params.limit]
+  type = "int"
+
+[[actions]]
+name        = "reset"
+description = "Forget all scores."
+returns     = "null"
+
+[[events]]
+name        = "session_finished"
+description = "Emitted when a session ends."
+payload     = { id = "string", score = "float", hits = "list[list[int]]", extra = "any", meta = "object", ok = "bool" }
+
+[[events]]
+name        = "scores"
+description = "An event may share a name with an action."

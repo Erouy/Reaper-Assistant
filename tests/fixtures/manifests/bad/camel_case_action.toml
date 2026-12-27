@@ -1,0 +1,16 @@
+# expect: actions[1].name: 'getTime' is not a valid name
+# expect: try 'get_time'
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "0.1.0"
+description = "Tells the time."
+
+[run]
+command = ["{python}", "main.py"]
+
+[[actions]]
+name        = "getTime"
+description = "Get the current time."
+returns     = "object"

@@ -1,0 +1,50 @@
+spec = "0"
+
+[block]
+name        = "calendar"
+version     = "0.1.0"
+description = "Stores events and answers questions about them."
+authors     = ["Reaper"]
+
+[run]
+command = ["node", "main.js"]   # run from the block's folder
+
+[permissions]
+filesystem = ["data"]           # read/write its own data folder
+network    = false
+exec       = false
+
+[[actions]]
+name        = "add_event"
+description = "Add an event to the calendar. Returns the stored event, including its new id."
+returns     = "object"
+
+  [actions.params.title]
+  type        = "string"
+  description = "Short name of the event, e.g. 'Exam 3'."
+
+  [actions.params.start]
+  type        = "datetime"
+  description = "When the event starts."
+
+  [actions.params.end]
+  type        = "datetime"
+  description = "When the event ends. Leave out for a point-in-time event."
+  optional    = true
+
+[[actions]]
+name        = "list_events"
+description = "List events that start between two times, earliest first."
+params      = { start = "datetime", end = "datetime" }
+returns     = "list[object]"
+
+[[actions]]
+name        = "remove_event"
+description = "Remove the event with the given id."
+params      = { id = "string" }
+returns     = "object"
+
+[[events]]
+name        = "event_added"
+description = "Emitted after an event is created."
+payload     = { id = "string", title = "string", start = "datetime" }

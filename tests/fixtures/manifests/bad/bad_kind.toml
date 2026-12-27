@@ -1,0 +1,16 @@
+# expect: run.kind: must be 'native' or 'wrapped', got 'adapter'
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "0.1.0"
+description = "Tells the time."
+
+[run]
+command = ["{python}", "main.py"]
+kind = "adapter"
+
+[[actions]]
+name        = "now"
+description = "Get the current time."
+returns     = "object"

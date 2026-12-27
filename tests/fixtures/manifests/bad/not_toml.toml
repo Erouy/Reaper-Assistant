@@ -1,0 +1,3 @@
+# expect: not valid TOML
+[block
+name = "clock"

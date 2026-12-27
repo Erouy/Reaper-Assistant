@@ -1,0 +1,14 @@
+# expect: actions.now.description: missing
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "0.1.0"
+description = "Tells the time."
+
+[run]
+command = ["{python}", "main.py"]
+
+[[actions]]
+name        = "now"
+returns     = "object"

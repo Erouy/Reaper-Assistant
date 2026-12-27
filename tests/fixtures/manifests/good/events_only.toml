@@ -1,0 +1,13 @@
+spec = "0"
+
+[block]
+name        = "ticker"
+version     = "0.0.1"
+description = "Only emits events."
+
+[run]
+command = ["bin/ticker", "--every", "60"]
+
+[[events]]
+name        = "tick"
+description = "Every minute."

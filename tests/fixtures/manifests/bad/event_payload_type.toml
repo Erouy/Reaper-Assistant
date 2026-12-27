@@ -1,0 +1,20 @@
+# expect: events.minute.payload.time: unknown type 'date' (did you mean 'datetime'?)
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "0.1.0"
+description = "Tells the time."
+
+[run]
+command = ["{python}", "main.py"]
+
+[[actions]]
+name        = "now"
+description = "Get the current time."
+returns     = "object"
+
+[[events]]
+name        = "minute"
+description = "Each minute."
+payload     = { time = "date" }

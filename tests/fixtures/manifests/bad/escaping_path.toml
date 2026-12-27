@@ -1,0 +1,15 @@
+# expect: run.command[1]: '../shared/main.py' points outside the block folder
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "0.1.0"
+description = "Tells the time."
+
+[run]
+command = ["{python}", "../shared/main.py"]
+
+[[actions]]
+name        = "now"
+description = "Get the current time."
+returns     = "object"

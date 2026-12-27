@@ -1,0 +1,18 @@
+# expect: 4 problems
+# expect: block.nme: unknown key (did you mean 'name'?)
+# expect: block.version: missing
+# expect: run.command: missing
+# expect: actions.now.returns: unknown type 'objct'
+spec = "0"
+
+[block]
+nme         = "clock"
+name        = "clock"
+description = "Tells the time."
+
+[run]
+
+[[actions]]
+name        = "now"
+description = "Get the current time."
+returns     = "objct"

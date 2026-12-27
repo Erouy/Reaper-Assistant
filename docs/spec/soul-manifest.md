@@ -290,6 +290,16 @@ In the Crypt, the folder is named after `block.name`.
 - From **v1** on, a version only gains *optional* keys. Anything that would break an existing block gets a new major number, and Reaper keeps reading the versions it supports.
 - A manifest with a `spec` Reaper doesn't support is rejected with an error that says which versions it does support.
 
+## Checking a manifest
+
+Until `reaper info` (#11) and `reaper harvest` (#17) do it for you:
+
+```
+uv run python -m reaper.manifest path/to/block-folder
+```
+
+prints `ok` or **every** problem it finds, each with where it is (`actions.list_events.params.start`) and, when it can, how to fix it. An entry with an invalid name is located by position instead: `actions[2]` is the second `[[actions]]` table.
+
 ## Open questions
 
 Deliberately left out of v0. Each will get an issue when it matters:

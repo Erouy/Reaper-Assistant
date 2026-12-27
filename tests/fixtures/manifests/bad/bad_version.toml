@@ -1,0 +1,15 @@
+# expect: block.version: '1.0' is not MAJOR.MINOR.PATCH
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "1.0"
+description = "Tells the time."
+
+[run]
+command = ["{python}", "main.py"]
+
+[[actions]]
+name        = "now"
+description = "Get the current time."
+returns     = "object"

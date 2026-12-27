@@ -1,0 +1,18 @@
+# expect: permissions.filesystem: unknown scope 'home'
+spec = "0"
+
+[block]
+name        = "clock"
+version     = "0.1.0"
+description = "Tells the time."
+
+[run]
+command = ["{python}", "main.py"]
+
+[permissions]
+filesystem = ["home"]
+
+[[actions]]
+name        = "now"
+description = "Get the current time."
+returns     = "object"
